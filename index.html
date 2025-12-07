@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>คำนวณราคาสินค้า</title>
+  </head>
+  <body>
+    <h2>โปรแกรมคำนวณราคาอาหารอิตาลีและเครื่องดื่ม</h2>
+
+    <label>เลือกอาหารอิตาลี:</label>
+    <select id="product">
+      <option value="150">พิซซ่า - 150 บาท</option>
+      <option value="180">สปาเก็ตตี้ - 180 บาท</option>
+      <option value="200">ลาซานญ่า - 200 บาท</option>
+      <option value="120">ริซอตโต้ - 120 บาท</option>
+      <option value="170">ฟอคคาเซีย - 170 บาท</option>
+      <option value="250">แคนโนลี่ - 250 บาท</option>
+      <option value="220">คาโบนาร่า - 220 บาท</option>
+      <option value="300">บรูสเก็ตต้า - 300 บาท</option>
+      <option value="350">เพนเน่ อัลลา โบโลเนส - 350 บาท</option>
+      <option value="270">จีโนวา พาสต้า - 270 บาท</option>
+    </select>
+
+    <br /><br />
+
+    <label>เลือกเครื่องดื่ม:</label>
+    <select id="drink">
+      <option value="50">กาแฟ - 50 บาท</option>
+      <option value="40">น้ำมะนาว - 40 บาท</option>
+      <option value="60">น้ำผลไม้ - 60 บาท</option>
+      <option value="30">น้ำอัดลม - 30 บาท</option>
+    </select>
+
+    <br /><br />
+
+    <label>จำนวนอาหาร:</label>
+    <input type="number" id="qtyFood" min="1" />
+
+    <br /><br />
+
+    <label>จำนวนเครื่องดื่ม:</label>
+    <input type="number" id="qtyDrink" min="1" />
+
+    <br /><br />
+
+    <button onclick="calcTotal()">คำนวณราคา</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+      function calcTotal() {
+        let priceFood = document.getElementById("product").value;
+        let qtyFood = document.getElementById("qtyFood").value;
+        let priceDrink = document.getElementById("drink").value;
+        let qtyDrink = document.getElementById("qtyDrink").value;
+
+        let totalFood = priceFood * qtyFood;
+        let totalDrink = priceDrink * qtyDrink;
+
+        let total = parseInt(totalFood) + parseInt(totalDrink);
+
+        document.getElementById("result").innerHTML =
+          "ราคารวมทั้งหมด: " + total + " บาท";
+      }
+    </script>
+  </body>
+</html>
